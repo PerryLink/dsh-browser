@@ -145,7 +145,7 @@ describe('purgeSessionFiles', () => {
     const external = await makeSessionsRoot()
     await writeFile(path.join(external, 'session.jsonl.zstd'), 'keep')
     await mkdir(path.join(root, 'ws'))
-    await symlink(external, path.join(root, 'ws', SESSION_A), 'dir')
+    await symlink(external, path.join(root, 'ws', SESSION_A), process.platform === 'win32' ? 'junction' : 'dir')
 
     await expect(purgeSessionFiles({
       archiveSession, acquireOwnership, sessionsRoot: root, runningSessionIds: new Set(),
